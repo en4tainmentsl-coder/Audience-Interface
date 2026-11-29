@@ -182,7 +182,9 @@ minimum lead time before the event for authenticated non-admins, and
 Both T&C documents say cancellations "must generally be made at least 48 hours
 in advance". Check that against the cancellation-tier model before publishing.
 
-### 8. Commission is described as a deduction, not a markup
+### 8. ~~Commission is described as a deduction, not a markup~~ — RESOLVED 2026-11-29
+
+**Resolved.** The client-side wording was corrected and the term renamed to "En4tainment Service Fee" across both document sets; see the 29 November change log entries in each. Original note kept below for context.
 
 The drafts describe Commission as a percentage "retained from the gross
 booking amount". The money model settled since then is a two-sided

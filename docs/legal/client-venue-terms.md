@@ -89,13 +89,13 @@ The Service also has a companion mobile experience, En410, used by Talent to man
 
 13. REAP Holdings may, at its discretion, assist with dispute resolution between parties to a Booking but is not obligated to act as arbitrator and does not guarantee any particular outcome.
 
-**6. Payments, Fees, and Commission**
+**6. Payments and Fees**
 
 14. All payments processed through the Website are handled by our third-party payment processor. By making a payment, you agree to that processor's applicable terms in addition to these Terms. The processor is named in our Privacy Policy.
 
 15. Bookings may require a deposit, full payment, or staged payments (deposit plus balance), as specified at the time of Booking.
 
-16. REAP Holdings charges a commission of 10%, calculated on the total of the Talent's performance fee together with any travel, meals and accommodation amounts included in the Quote. This commission is already included in the amount shown to you on the Quote; it is not charged separately or added afterwards. Taxes and payment processing charges, where applicable, are shown as separate lines on the Quote.
+16. REAP Holdings charges an En4tainment Service Fee of 10%, calculated on the total of the Talent's performance fee together with any travel, meals and accommodation amounts included in the Quote. This fee is already included in the amount shown to you on the Quote; it is not charged separately or added afterwards. Taxes and payment processing charges, where applicable, are shown as separate lines on the Quote.
 
 17. Refunds are handled in accordance with the cancellation policy applicable to the relevant Booking. Where a refund is due, it will be processed to the original payment method within a commercially reasonable time.
 
@@ -159,7 +159,7 @@ As a Client or Venue using the Website, you have rights under the PDPA in relati
 
 31. To the fullest extent permitted by Sri Lankan law, REAP Holdings shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits, revenue, data, or goodwill, arising out of or relating to your use of the Service.
 
-32. REAP Holdings' total aggregate liability arising out of or relating to these Terms or the Service shall not exceed the greater of (a) the total commission fees paid by you to REAP Holdings in the twelve (12) months preceding the event giving rise to the claim, or (b) LKR 25,000.
+32. REAP Holdings' total aggregate liability arising out of or relating to these Terms or the Service shall not exceed the greater of (a) the total En4tainment Service Fees paid by you to REAP Holdings in the twelve (12) months preceding the event giving rise to the claim, or (b) LKR 25,000.
 
 33. Nothing in these Terms limits liability that cannot be excluded or limited under applicable Sri Lankan law, including liability for fraud or wilful misconduct.
 
@@ -222,6 +222,11 @@ For questions regarding these Terms, please contact:
 - Added a data retention/deletion cross-reference to Section 15 on termination, and included Section 11 in the surviving-provisions list.
 
 - Minor language tightening for internal consistency with the revised Talent-side documents.
+
+**Change Log — Terminology Alignment, 29 November 2026**
+
+- The service fee charged to Clients and Venues is now named the **En4tainment Service Fee** throughout, matching the Talent-side documents and the name shown in the product. No change to the rate, the base, or any obligation.
+- Earlier change log entries are left in the wording used at the time and are deliberately not rewritten.
 
 ---
 
