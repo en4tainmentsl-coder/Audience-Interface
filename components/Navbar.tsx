@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
-import { Menu, X, Search, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Search, LogOut, LogIn, LayoutDashboard } from 'lucide-react';
 import { Button } from './Button';
 import { LOGO_URL } from '../constants';
 import { supabase } from '../services/supabase';
+import { SignInModal } from './SignInModal';
 
 interface NavLink {
   name: string;
@@ -52,6 +53,7 @@ export const Navbar: React.FC = () => {
   const [email, setEmail] = useState<string | null>(null);
   const [role, setRole] = useState<UserRole | null>(null);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const [showSignIn, setShowSignIn] = useState<boolean>(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   const navLinks: NavLink[] = [
@@ -146,6 +148,7 @@ export const Navbar: React.FC = () => {
   const initial = (email?.trim()?.[0] ?? '?').toUpperCase();
 
   return (
+    <>
     <nav className="fixed top-0 w-full z-50 bg-brand-dark/90 backdrop-blur-md border-b border-white/10" id="main-nav">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
@@ -247,6 +250,18 @@ export const Navbar: React.FC = () => {
                   )}
                 </div>
               )}
+
+              {!email && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setShowSignIn(true)}
+                  id="nav-signin-btn"
+                >
+                  <LogIn size={16} className="mr-2" />
+                  Sign in
+                </Button>
+              )}
             </div>
           </div>
 
@@ -322,9 +337,28 @@ export const Navbar: React.FC = () => {
                 </button>
               </div>
             )}
+
+            {!email && (
+              <div className="border-t border-white/10 mt-2 pt-2 px-3" id="mobile-signin">
+                <Button
+                  className="w-full"
+                  variant="outline"
+                  onClick={() => { setIsOpen(false); setShowSignIn(true); }}
+                >
+                  Sign in
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       )}
     </nav>
+
+    <SignInModal
+      open={showSignIn}
+      onClose={() => setShowSignIn(false)}
+      reason="Sign in to see your bookings and manage your account."
+    />
+    </>
   );
 };

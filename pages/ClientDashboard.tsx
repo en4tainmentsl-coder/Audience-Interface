@@ -268,7 +268,7 @@ export const ClientDashboard: React.FC = () => {
     const checkAuth = async (): Promise<void> => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
-        navigate('/venue-portal'); // Using venue-portal as a general auth entry for now
+        navigate('/'); // Home carries the Sign in button. /venue-portal is now a venue application form, not a login page.
         return;
       }
 
