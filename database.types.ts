@@ -3170,7 +3170,7 @@ export type Database = {
         Row: {
           address_city: string | null
           address_country: string | null
-          address_postal_code: number | null
+          address_postal_code: string | null
           address_row_1: string | null
           address_row_2: string | null
           approval_status: Database["public"]["Enums"]["approval_status"]
@@ -3189,7 +3189,7 @@ export type Database = {
         Insert: {
           address_city?: string | null
           address_country?: string | null
-          address_postal_code?: number | null
+          address_postal_code?: string | null
           address_row_1?: string | null
           address_row_2?: string | null
           approval_status?: Database["public"]["Enums"]["approval_status"]
@@ -3208,7 +3208,7 @@ export type Database = {
         Update: {
           address_city?: string | null
           address_country?: string | null
-          address_postal_code?: number | null
+          address_postal_code?: string | null
           address_row_1?: string | null
           address_row_2?: string | null
           approval_status?: Database["public"]["Enums"]["approval_status"]
