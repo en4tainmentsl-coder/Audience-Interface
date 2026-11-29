@@ -111,7 +111,7 @@ If you do not agree to these Terms, you must not register for or use En410.
 
 23. Payout bank account details, once saved, cannot be edited — only deleted and re-added — as a fraud-prevention measure. You are responsible for ensuring your payout account details are correct before submission.
 
-24. REAP Holdings is not responsible for delays or failures in payout caused by incorrect bank details, third-party payment processing delays (including via our payment partner, Payable.lk), or force majeure events.
+24. REAP Holdings is not responsible for delays or failures in payout caused by incorrect bank details, third-party payment processing delays (including via our payment processor), or force majeure events.
 
 25. All amounts are recorded in the currency specified at the time of the transaction. Where currency conversion is required, prevailing rates at the time of processing will apply.
 
