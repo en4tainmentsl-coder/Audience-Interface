@@ -147,15 +147,17 @@ We engage the following categories of Sub-processors to operate the Website. Eac
 
 - Supabase — database hosting, authentication, and backend infrastructure (PostgreSQL, storage, edge functions).
 
-- Cloudinary — storage and delivery of media assets such as profile photos, cover images, and portfolio content.
+- Cloudinary — storage and delivery of public media assets such as profile photos, cover images, and portfolio content.
 
 - PayHere — payment processing for bookings, deposits, and refunds.
 
-- Railway — hosting of our webhook and backend notification services.
+- Resend — delivery of transactional email, including booking and quote notifications and account notices.
 
 - Google — where you opt in to Google Sign-In or Google Calendar integration.
 
-- Cloudflare — content delivery and website hosting infrastructure.
+- Cloudflare — content delivery, website hosting infrastructure, and encrypted private storage of verification documents.
+
+- A third-party infrastructure provider — hosting for our internal administration system, used to review profiles and verification documents.
 
 **6.3 Legal and Business Transfers**
 
