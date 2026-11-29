@@ -511,7 +511,7 @@ export const ClientDashboard: React.FC = () => {
                             </div>
                             <p className="pt-2 text-xs text-gray-500">
                               * Covers the performers, their instruments and equipment,
-                              travel, meals and accommodation.
+                              travel, meals and accommodation, and En4tainment's commission.
                               {Number(quote.quotes.travel_fee ?? 0) > 0 &&
                                 ` Includes ${formatMoney(quote.quotes.travel_fee)} for travel.`}
                             </p>

@@ -91,11 +91,11 @@ The Service also has a companion mobile experience, En410, used by Talent to man
 
 **6. Payments, Fees, and Commission**
 
-14. All payments processed through the Website are handled via our third-party payment processor, Payable.lk. By making a payment, you agree to Payable.lk's applicable terms in addition to these Terms.
+14. All payments processed through the Website are handled by our third-party payment processor. By making a payment, you agree to that processor's applicable terms in addition to these Terms. The processor is named in our Privacy Policy.
 
 15. Bookings may require a deposit, full payment, or staged payments (deposit plus balance), as specified at the time of Booking.
 
-16. REAP Holdings retains a service/commission fee from amounts processed through the platform, as disclosed to Talent and, where applicable, to Clients or Venues, at the time of Quote or Booking.
+16. REAP Holdings charges a commission of 10%, calculated on the total of the Talent's performance fee together with any travel, meals and accommodation amounts included in the Quote. This commission is already included in the amount shown to you on the Quote; it is not charged separately or added afterwards. Taxes and payment processing charges, where applicable, are shown as separate lines on the Quote.
 
 17. Refunds are handled in accordance with the cancellation policy applicable to the relevant Booking. Where a refund is due, it will be processed to the original payment method within a commercially reasonable time.
 
@@ -141,7 +141,7 @@ You agree not to:
 
 **10. Third-Party Services**
 
-The Service integrates with third-party providers, including Supabase (data infrastructure), Cloudinary (media storage), Payable.lk (payments), and Google (optional sign-in and calendar sync). Your use of these integrations may be subject to the respective third party's own terms and privacy practices, in addition to these Terms.
+The Service integrates with third-party providers, including Supabase (data infrastructure), Cloudinary (media storage), our payment processor (named in our Privacy Policy), and Google (optional sign-in and calendar sync). Your use of these integrations may be subject to the respective third party's own terms and privacy practices, in addition to these Terms.
 
 **11. Your Data Protection Rights**
 

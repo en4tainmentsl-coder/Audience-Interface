@@ -49,7 +49,7 @@ This Policy is intended to comply with the Personal Data Protection Act, No. 9 o
 | **Processing**            | Any operation performed on Personal Data, including collection, storage, use, disclosure, and deletion.                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | **Data Subject**          | The individual to whom Personal Data relates — in this Policy, primarily the Talent.                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | **Data Controller**       | REAP Holdings (Pvt) Ltd., which determines the purposes and means of the Processing described in this Policy.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **Sub-processor**         | A third-party service provider engaged by the Company to Process Personal Data on its behalf (e.g. Supabase, Cloudinary, Payable.lk).                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Sub-processor**         | A third-party service provider engaged by the Company to Process Personal Data on its behalf (e.g. Supabase, Cloudinary, our payment processor).                                                                                                                                                                                                                                                                                                                                                                                                              |
 | **Client / Venue**        | Individuals or organisations who discover, request quotes from, and book Talent via the En4tainment website.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 **3. Personal Data We Collect**
@@ -98,7 +98,7 @@ Star ratings and written reviews submitted about you by Clients following a comp
 
 **3.6 Information from Third Parties**
 
-Where you sign in using Google OAuth, we receive your name, email address, and profile photo from Google. Payout confirmation and transaction data is received from our payment partner, Payable.lk.
+Where you sign in using Google OAuth, we receive your name, email address, and profile photo from Google. Payout confirmation and transaction data is received from our payment processor.
 
 **4. How We Use Personal Data**
 
@@ -106,7 +106,7 @@ Where you sign in using Google OAuth, we receive your name, email address, and p
 
 2.  To operate the core marketplace functions: displaying your public profile, matching you with Quote Requests, processing Quotes, confirming Bookings, and generating Contracts.
 
-3.  To process payouts through Payable.lk and to maintain financial records required for accounting and tax compliance.
+3.  To process payouts through our payment processor and to maintain financial records required for accounting and tax compliance.
 
 4.  To enable communication between you, Clients, and Venues regarding a specific Booking.
 
@@ -152,7 +152,7 @@ We engage the following categories of Sub-processors to operate En410. Each is b
 
 - Cloudinary — storage and delivery of media assets, including authenticated, signed-URL storage of KYC documents.
 
-- Payable.lk — payment processing for payouts.
+- PayHere — payment processing for payouts.
 
 - Railway — hosting of our webhook and backend notification services.
 
