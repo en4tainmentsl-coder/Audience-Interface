@@ -3476,6 +3476,7 @@ export type Database = {
           audience_nationality: string | null
           avatar_public_id: string | null
           avatar_url: string | null
+          br_number: string
           contact_email: string | null
           contact_mobile: string | null
           contact_person: string | null
@@ -3493,6 +3494,8 @@ export type Database = {
           name_of_location: string
           name_of_venue: string
           performance_days: string | null
+          registered_address: string
+          registered_name: string
           required_time_slot: string | null
           size_of_space: number | null
           time_per_break: number | null
@@ -3514,6 +3517,7 @@ export type Database = {
           audience_nationality?: string | null
           avatar_public_id?: string | null
           avatar_url?: string | null
+          br_number?: string
           contact_email?: string | null
           contact_mobile?: string | null
           contact_person?: string | null
@@ -3531,6 +3535,8 @@ export type Database = {
           name_of_location?: string
           name_of_venue?: string
           performance_days?: string | null
+          registered_address?: string
+          registered_name?: string
           required_time_slot?: string | null
           size_of_space?: number | null
           time_per_break?: number | null
@@ -3552,6 +3558,7 @@ export type Database = {
           audience_nationality?: string | null
           avatar_public_id?: string | null
           avatar_url?: string | null
+          br_number?: string
           contact_email?: string | null
           contact_mobile?: string | null
           contact_person?: string | null
@@ -3569,6 +3576,8 @@ export type Database = {
           name_of_location?: string
           name_of_venue?: string
           performance_days?: string | null
+          registered_address?: string
+          registered_name?: string
           required_time_slot?: string | null
           size_of_space?: number | null
           time_per_break?: number | null
