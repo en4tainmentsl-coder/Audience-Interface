@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
-import { Menu, X, Search, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Search, LogOut, LogIn, LayoutDashboard } from 'lucide-react';
 import { Button } from './Button';
 import { LOGO_URL } from '../constants';
 import { supabase } from '../services/supabase';
+import { SignInModal } from './SignInModal';
 
 interface NavLink {
   name: string;
@@ -52,6 +53,7 @@ export const Navbar: React.FC = () => {
   const [email, setEmail] = useState<string | null>(null);
   const [role, setRole] = useState<UserRole | null>(null);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const [showSignIn, setShowSignIn] = useState<boolean>(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   const navLinks: NavLink[] = [
@@ -146,11 +148,12 @@ export const Navbar: React.FC = () => {
   const initial = (email?.trim()?.[0] ?? '?').toUpperCase();
 
   return (
+    <>
     <nav className="fixed top-0 w-full z-50 bg-brand-dark/90 backdrop-blur-md border-b border-white/10" id="main-nav">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
-          <Link to="/" className="flex items-center gap-2 group flex-shrink-0" id="nav-logo-link">
+          <Link to="/" className="flex items-center gap-2 group shrink-0" id="nav-logo-link">
             <img
               src={LOGO_URL}
               alt="En4tainment"
@@ -158,7 +161,7 @@ export const Navbar: React.FC = () => {
             />
           </Link>
 
-          <div className="hidden md:flex items-center space-x-6 flex-grow justify-end">
+          <div className="hidden md:flex items-center space-x-6 grow justify-end">
             
             <div className={`relative flex items-center transition-all duration-300 ${isSearchOpen ? 'w-64' : 'w-10'}`} id="desktop-search-container">
               <button 
@@ -174,7 +177,7 @@ export const Navbar: React.FC = () => {
                 value={navSearch}
                 onChange={handleSearchChange}
                 onFocus={() => setIsSearchOpen(true)}
-                className={`bg-white/5 border border-white/10 rounded-full py-1.5 pl-10 pr-4 text-sm text-white focus:outline-none focus:ring-1 focus:ring-brand-purple transition-all duration-300 ${
+                className={`bg-white/5 border border-white/10 rounded-full py-1.5 pl-10 pr-4 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-brand-purple transition-all duration-300 ${
                   isSearchOpen ? 'opacity-100' : 'opacity-0 cursor-default pointer-events-none'
                 }`}
               />
@@ -247,6 +250,18 @@ export const Navbar: React.FC = () => {
                   )}
                 </div>
               )}
+
+              {!email && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setShowSignIn(true)}
+                  id="nav-signin-btn"
+                >
+                  <LogIn size={16} className="mr-2" />
+                  Sign in
+                </Button>
+              )}
             </div>
           </div>
 
@@ -263,7 +278,7 @@ export const Navbar: React.FC = () => {
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-300 hover:text-white focus:outline-none"
+              className="text-gray-300 hover:text-white focus:outline-hidden"
               id="mobile-nav-toggle"
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -322,9 +337,28 @@ export const Navbar: React.FC = () => {
                 </button>
               </div>
             )}
+
+            {!email && (
+              <div className="border-t border-white/10 mt-2 pt-2 px-3" id="mobile-signin">
+                <Button
+                  className="w-full"
+                  variant="outline"
+                  onClick={() => { setIsOpen(false); setShowSignIn(true); }}
+                >
+                  Sign in
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       )}
     </nav>
+
+    <SignInModal
+      open={showSignIn}
+      onClose={() => setShowSignIn(false)}
+      reason="Sign in to see your bookings and manage your account."
+    />
+    </>
   );
 };

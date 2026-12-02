@@ -65,7 +65,7 @@ This Policy is intended to comply with the Personal Data Protection Act, No. 9 o
 
 - Booking and quote information: event dates, times, locations, budgets, special requirements, and messages exchanged with Talent or Venues through the in-app messaging feature.
 
-- Payment information: cardholder name, card brand, and the last four digits of payment cards, processed via Payable.lk. We do not store full card numbers or CVV codes on our servers.
+- Payment information: cardholder name, card brand, and the last four digits of payment cards, processed via our payment processor. We do not store full card numbers or CVV codes on our servers.
 
 - Reviews and ratings: star ratings and written feedback submitted about Talent following a completed booking.
 
@@ -83,7 +83,7 @@ This Policy is intended to comply with the Personal Data Protection Act, No. 9 o
 
 - If you choose to sign in using Google OAuth, we receive your name, email address, and profile photo from Google, and (where you grant the relevant scope) limited Google Calendar access used solely to create or remove calendar events tied to confirmed bookings.
 
-- Payment confirmation data from Payable.lk once a transaction is processed.
+- Payment confirmation data from our payment processor once a transaction is processed.
 
 **4. How We Use Personal Data**
 
@@ -91,7 +91,7 @@ This Policy is intended to comply with the Personal Data Protection Act, No. 9 o
 
 2.  To operate the core marketplace functions: matching quote requests with Talent, facilitating quotations, confirming bookings, and generating contracts.
 
-3.  To process payments, deposits, and refunds through our payment processor, Payable.lk, and to maintain financial records required for accounting and tax compliance.
+3.  To process payments, deposits, and refunds through our payment processor and to maintain financial records required for accounting and tax compliance.
 
 4.  To enable communication between Clients, Venues, and Talent regarding a specific booking.
 
@@ -147,15 +147,17 @@ We engage the following categories of Sub-processors to operate the Website. Eac
 
 - Supabase — database hosting, authentication, and backend infrastructure (PostgreSQL, storage, edge functions).
 
-- Cloudinary — storage and delivery of media assets such as profile photos, cover images, and portfolio content.
+- Cloudinary — storage and delivery of public media assets such as profile photos, cover images, and portfolio content.
 
-- Payable.lk — payment processing for bookings, deposits, and refunds.
+- PayHere — payment processing for bookings, deposits, and refunds.
 
-- Railway — hosting of our webhook and backend notification services.
+- Resend — delivery of transactional email, including booking and quote notifications and account notices.
 
 - Google — where you opt in to Google Sign-In or Google Calendar integration.
 
-- Cloudflare — content delivery and website hosting infrastructure.
+- Cloudflare — content delivery, website hosting infrastructure, and encrypted private storage of verification documents.
+
+- A third-party infrastructure provider — hosting for our internal administration system, used to review profiles and verification documents.
 
 **6.3 Legal and Business Transfers**
 

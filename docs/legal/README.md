@@ -125,7 +125,7 @@ verification.
 
 ### 4. The payment processor is named wrong in all five documents
 
-Every draft names **Payable.lk**. **Praveen 2026-10-19: it is PayHere.**
+~~Every draft names **Payable.lk**.~~ **RESOLVED 2026-11-29.** The processor is PayHere (Praveen 2026-10-19). It is now named ONCE per privacy policy, in the sub-processor list, and every other reference reads "our payment processor"; the terms and the cookie policy do not name it at all. Reasoning: PDPA Schedule V 1(g) requires disclosure of "recipients or third parties with whom such personal data may be shared" and, unlike GDPR, offers no "categories of recipients" alternative - so the privacy policies name it. The terms carry no such requirement. Naming it in one place per policy means the next processor change is two edits, not eleven across four documents.
 
 `client_payment_methods` stores a generic `gateway_token`, so the schema never
 contradicted either name — nothing would have caught this but reading.
@@ -182,7 +182,9 @@ minimum lead time before the event for authenticated non-admins, and
 Both T&C documents say cancellations "must generally be made at least 48 hours
 in advance". Check that against the cancellation-tier model before publishing.
 
-### 8. Commission is described as a deduction, not a markup
+### 8. ~~Commission is described as a deduction, not a markup~~ — RESOLVED 2026-11-29
+
+**Resolved.** The client-side wording was corrected and the term renamed to "En4tainment Service Fee" across both document sets; see the 29 November change log entries in each. Original note kept below for context.
 
 The drafts describe Commission as a percentage "retained from the gross
 booking amount". The money model settled since then is a two-sided

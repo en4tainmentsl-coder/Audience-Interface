@@ -51,7 +51,7 @@ If you do not agree to these Terms, you must not register for or use En410.
 
 - Platform / Marketplace — collectively, the En4tainment website and the En410 application, operated by REAP Holdings.
 
-- Commission — the fee retained by REAP Holdings from your performance fee for each Booking, charged at the rate stated in Section 7.
+- En4tainment Service Fee — the fee retained by REAP Holdings from your performance fee for each Booking, charged at the rate stated in Section 7. Shown in En410 as the "En4tainment service fee".
 
 - Personal Data, Processing, Data Subject, Controller — as defined in the Personal Data Protection Act, No. 9 of 2022 of Sri Lanka (“PDPA”) and as further explained in our Privacy Policy.
 
@@ -103,15 +103,15 @@ If you do not agree to these Terms, you must not register for or use En410.
 
 20. Specific cancellation, rescheduling, and equipment terms for a given Booking will be set out in the relevant Quote, Booking record, or Contract, and take precedence over the general terms in this Section in the event of conflict.
 
-**7. Fees, Commission & Payouts**
+**7. Fees & Payouts**
 
-21. REAP Holdings charges a Commission of 10% of your performance fee for each Booking. Commission is calculated on your performance fee only — travel, meals and accommodation amounts are paid to you in full and are not subject to Commission. The Commission and your resulting net payout are both shown to you before you submit a Quote, and are reflected in the Booking’s payout figures.
+21. REAP Holdings charges an En4tainment Service Fee of 10% of your performance fee for each Booking. The En4tainment Service Fee is calculated on your performance fee only — travel, meals and accommodation amounts are paid to you in full and are not subject to it. The En4tainment Service Fee and your resulting net payout are both shown to you before you submit a Quote, and are reflected in the Booking’s payout figures.
 
 22. Payouts are disbursed to your verified bank account according to the payout schedule associated with your account (daily, weekly, monthly, or manual), following successful completion of the Booking and any applicable holdback period.
 
 23. Payout bank account details, once saved, cannot be edited — only deleted and re-added — as a fraud-prevention measure. You are responsible for ensuring your payout account details are correct before submission.
 
-24. REAP Holdings is not responsible for delays or failures in payout caused by incorrect bank details, third-party payment processing delays (including via our payment partner, Payable.lk), or force majeure events.
+24. REAP Holdings is not responsible for delays or failures in payout caused by incorrect bank details, third-party payment processing delays (including via our payment processor), or force majeure events.
 
 25. All amounts are recorded in the currency specified at the time of the transaction. Where currency conversion is required, prevailing rates at the time of processing will apply.
 
@@ -133,7 +133,7 @@ You agree that you will not:
 
 - Engage in the use of illegal substances during a performance, or otherwise conduct yourself in a manner that endangers venue staff, clients, or audiences.
 
-- Circumvent the Platform by soliciting Clients or Venues to book or pay outside of En4tainment/En410 in order to avoid Commission.
+- Circumvent the Platform by soliciting Clients or Venues to book or pay outside of En4tainment/En410 in order to avoid the En4tainment Service Fee.
 
 - Submit false, misleading, or fraudulent KYC, bank, or profile information.
 
@@ -161,9 +161,9 @@ As a Talent using En410, you have rights under the PDPA in relation to your Pers
 
 31. The Platform is provided “as is” and “as available”. REAP Holdings does not guarantee that Bookings will be available, that Clients/Venues will honour their obligations, or that the App will be uninterrupted or error-free.
 
-32. REAP Holdings acts as a marketplace facilitator and is not a party to the underlying performance arrangement between Talent and Client/Venue, save to the extent it processes payments and Commission as described in these Terms.
+32. REAP Holdings acts as a marketplace facilitator and is not a party to the underlying performance arrangement between Talent and Client/Venue, save to the extent it processes payments and the En4tainment Service Fee as described in these Terms.
 
-33. To the maximum extent permitted by Sri Lankan law, REAP Holdings' aggregate liability to you arising out of or relating to your use of En410 shall not exceed the total Commission actually retained by REAP Holdings from your Bookings in the twelve (12) months preceding the claim.
+33. To the maximum extent permitted by Sri Lankan law, REAP Holdings' aggregate liability to you arising out of or relating to your use of En410 shall not exceed the total En4tainment Service Fee actually retained by REAP Holdings from your Bookings in the twelve (12) months preceding the claim.
 
 34. REAP Holdings is not liable for indirect, incidental, special, or consequential damages, including loss of income or reputational harm, arising from your use of the Platform.
 
@@ -177,7 +177,7 @@ You agree to indemnify and hold harmless REAP Holdings, its directors, officers,
 
 36. REAP Holdings may suspend or terminate your account, with or without notice, where you breach these Terms, where required by law, or where necessary to protect the safety or integrity of the Platform.
 
-37. Termination does not relieve either party of obligations that accrued prior to termination, including outstanding payouts owed to you (subject to Section 10 forfeiture provisions where applicable) and Commission owed to REAP Holdings.
+37. Termination does not relieve either party of obligations that accrued prior to termination, including outstanding payouts owed to you (subject to Section 10 forfeiture provisions where applicable) and any En4tainment Service Fee owed to REAP Holdings.
 
 38. Following termination, your Personal Data will be retained or deleted in accordance with the retention schedule set out in our Privacy Policy, subject to any applicable legal-hold obligations.
 
@@ -230,6 +230,12 @@ These Terms, together with our Privacy Policy and any Booking-specific Contract,
 - Section 7(21): restated the Commission clause to name the rate (10%) and the base (performance fee only), and to record expressly that travel, meals and accommodation reach the Talent in full.
 
 - Section 7(21): the clause now commits to showing the Talent both the Commission and the resulting net payout before a Quote is submitted.
+
+**Change Log — Terminology Alignment, 29 November 2026**
+
+- The defined term "Commission" is renamed **"En4tainment Service Fee"** throughout, with no change to the rate, the base, or any obligation under these Terms.
+- The rename aligns the documents with what En410 has always displayed to Talent on a Quote. A defined term in a contract that the product calls something else is a dispute risk rather than a style preference.
+- Earlier change log entries are left in the wording used at the time and are deliberately not rewritten.
 
 ---
 
