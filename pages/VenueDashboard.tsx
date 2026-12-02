@@ -242,7 +242,7 @@ try {
 }
 
 if (!authUser) {
-  navigate('/venue-portal');
+  navigate('/');
   return;
 }
 
@@ -365,7 +365,7 @@ if (data) venueProfile = data as unknown as VenueProfile;
     } catch (e) {
       console.warn("Sign out failed", e);
     }
-    navigate('/venue-portal');
+    navigate('/');
   };
 
     // Was two client-side PostgREST updates that created NO booking, and almost
