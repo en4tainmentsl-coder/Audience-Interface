@@ -260,3 +260,32 @@ Beyond fixing the above:
   land now).
 - Placeholders throughout: `[REGISTERED ADDRESS]`, `[REGISTRATION NUMBER]`,
   `[CITY]`, `[DATE]`. None can be filled from the repo.
+
+---
+
+## Provenance
+
+All three documents were converted from their `PDPA_Revised` .docx sources on
+2026-11-01, superseding the earlier `.txt` originals:
+
+| File | Converted from |
+|---|---|
+| `client-venue-privacy-policy.md` | `Web_Venue_Privacy_Policy_PDPA_Revised.docx` |
+| `client-venue-terms.md` | `Web_Venue_Terms_and_Conditions_PDPA_Revised.docx` |
+| `client-venue-cookie-policy.md` | `Web_Venue_Cookie_Policy_PDPA_Revised.docx` |
+
+The `.txt` originals are deliberately **not** in the repo. Keeping both
+versions is how the calendar disclosure was silently lost during the last
+revision — two sources, one of them stale, and nothing to say which was
+current.
+
+Each document carries a change log recording the PDPA alignment revision made
+before conversion. Changes after 2026-11-01 are in git history.
+
+The Talent documents moved to Talent_Interface on 2026-12-06; their history up
+to that date is in this repo.
+
+This section used to sit at the foot of each document. On the Talent side that
+meant `/agreement` rendered engineering notes to Artists, which is what prompted
+moving it. The Client/Venue documents are not yet served anywhere, so this is a
+pre-emptive fix rather than a live one.
