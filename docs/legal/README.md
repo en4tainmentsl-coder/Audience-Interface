@@ -81,24 +81,44 @@ Found in the audit of 2026-10-19. Items marked **[VERIFIED LIVE]** were
 queried against the database, not inferred. **These must be resolved before
 publication.**
 
-### 1. The calendar disclosure is in the wrong document
+### 1. ~~The calendar disclosure is in the wrong document~~ — RESOLVED 2026-12-06
 
-**[VERIFIED LIVE 2026-11-01]** `client-venue-privacy-policy.md` describes
-Google Calendar access in four places. `talent-privacy-policy.md` mentions
-calendar **zero** times.
+**Resolved.** The four calendar statements are out of
+`client-venue-privacy-policy.md` — clients and venues have no calendar
+integration, `SignInModal.tsx` requests no scopes, and there is no calendar
+code in Audience-Interface at all, so all four described something that does
+not exist for that audience. A new section 3.7 in `talent-privacy-policy.md`
+now carries the disclosure, with supporting changes to sections 4, 5, 6.2
+and 8.
 
-Calendar code exists only in Talent_Interface. So the drafts disclose calendar
-access to the people who do not have it, and stay silent for the people who
-do. Exactly backwards — and this is the document a Google verification
-reviewer will read.
+⚠️ **This item's own instruction was wrong, and following it would have put a
+false claim into a privacy policy.** It said the replacement text must be
+written against the **import-on-demand** design (`6hpJg4VVQmqGpHgX`), "not the
+old passive 7-day read". Verified live 2026-12-06 against `Talent_Interface`
+`main`: import-on-demand **is not built**. The passive read is what exists —
+`CalendarPreview.tsx` fetches the Talent's primary calendar automatically from
+a `useEffect` on mount, and `Dashboard.tsx` renders it at `/`, the landing
+route after sign-in. So the app reads their diary on every sign-in, and the
+text had to describe that.
 
-The original `04_En410_App_Privacy_Policy.txt` had a correct section 2.6
-naming the `calendar.events` scope. The revision dropped it.
+Settled by Praveen 2026-12-06: keep the automatic read, disclose it in full,
+and widen it from 7 days to **one month**, with the Talent able to switch
+their *view* between 7 days and the month. The month is fetched once and both
+views filter from it in the browser, so the disclosure is a single read, not a
+conditional one. Shipped in `Talent_Interface` (`feat/calendar-month-view`).
 
-The replacement text must be written against the **import-on-demand** design
-(`6hpJg4VVQmqGpHgX`), not the old passive 7-day read: the app reads events
-*when the Talent chooses to import*, so they can select which dates to mark
-unavailable. Not a background read of their diary.
+The disclosure's load-bearing claim is that calendar contents never reach
+En4tainment's servers: `CalendarPreview.tsx` calls `googleapis.com` directly
+from the client and holds the result in component state, and nothing writes it
+to Supabase. **If anything ever caches those events server-side, section 3.7
+becomes false.**
+
+Still open and NOT resolved by this: En410 requests
+`https://www.googleapis.com/auth/calendar.events` at sign-in
+(`src/App.tsx:248`), which is a sensitive scope. While the Google project is in
+Testing that means only allow-listed test users can sign in to En410 at all,
+capped at 100, with authorisations expiring 7 days after consent. Audience is
+unaffected — it requests no scopes. See `6hh4WRMmQchrv9g5`.
 
 ### 2. Review sub-ratings do not exist
 

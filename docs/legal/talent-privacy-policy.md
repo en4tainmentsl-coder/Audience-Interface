@@ -100,6 +100,22 @@ Star ratings and written reviews submitted about you by Clients following a comp
 
 Where you sign in using Google OAuth, we receive your name, email address, and profile photo from Google. Payout confirmation and transaction data is received from our payment processor.
 
+**3.7 Google Calendar Data**
+
+When you sign in with Google, En410 asks Google for permission to see and change events on your Google Calendar. Google presents this request as part of signing in, and you may decline it. If you decline, the Calendar panel on your dashboard will not work; nothing else in En410 is affected.
+
+Where you grant it:
+
+- **We read your calendar.** Each time you open your En410 dashboard, the app reads the events in your primary Google Calendar from the current moment to one month ahead. For each event this includes its title, its date and time or all-day status, its location where one is set, and a link to it. This covers every event in that period, including events that have nothing to do with En4tainment. You can switch the panel between the next 7 days and the next month; both views are drawn from the same one-month read, so changing the view does not change what is read.
+
+- **Your calendar is read on your own device.** The events are requested from Google directly by En410 running in your browser or on your phone, displayed to you, and discarded when you leave the page. The contents of your calendar are not sent to, stored on, or readable by En4tainment's servers, and no member of our staff can see them.
+
+- **We create events, at your request.** When you choose to add a booking to your calendar, En410 creates that one event. Against that booking we store only the event identifier and link that Google returns, so that we can update or remove the event later.
+
+- **We remove events we created.** Where a booking is cancelled, En410 removes the event it created for it. We do not alter or delete any other event in your calendar.
+
+You can withdraw this permission at any time from your Google Account, under Security and then third-party access, or at myaccount.google.com/permissions. Withdrawing it stops the Calendar panel working and prevents En410 from adding future bookings to your calendar. It does not affect anything else in your account with us.
+
 **4. How We Use Personal Data**
 
 1.  To create, verify, and administer your Talent account, including KYC verification.
@@ -122,13 +138,15 @@ Where you sign in using Google OAuth, we receive your name, email address, and p
 
 10. To improve, secure, and develop En410 and related services, including through aggregated and anonymised analytics.
 
+11. To display your upcoming Google Calendar events to you inside En410, and to add bookings to your calendar at your request, where you have granted calendar permission.
+
 **5. Legal Bases for Processing**
 
 Under Schedule I of the PDPA, we rely on the following legal bases, depending on context:
 
 - Performance of a contract — to provide the marketplace services you request, including profile hosting, bookings, contracts, and payouts.
 
-- Consent — for optional features such as Google Sign-In, and for any non-essential communications. Consent may be withdrawn at any time without affecting the lawfulness of processing carried out before withdrawal.
+- Consent — for optional features such as Google Sign-In and Google Calendar access, and for any non-essential communications. Consent may be withdrawn at any time without affecting the lawfulness of processing carried out before withdrawal.
 
 - Legitimate interests — for fraud prevention, platform security, service improvement, curated profile features, and dispute resolution, balanced against your rights and interests.
 
@@ -156,7 +174,7 @@ We engage the following categories of Sub-processors to operate En410. Each is b
 
 - Resend — delivery of transactional email, including booking and quote notifications and account notices.
 
-- Google — where you opt in to Google Sign-In.
+- Google — where you sign in using Google Sign-In, and, where you grant calendar permission, in respect of the booking events we create in your calendar.
 
 - Cloudflare — content delivery, website hosting infrastructure, and encrypted private storage of verification documents.
 
@@ -189,6 +207,8 @@ As En4tainment expands into India, the Maldives, and Bangladesh, this section wi
 **8. Data Retention**
 
 Consistent with Section 9 of the PDPA, we retain Personal Data only for as long as necessary for the purposes described in this Policy:
+
+- Google Calendar data: the contents of your calendar are never stored by us. For bookings you add to your calendar, we retain only the Google event identifier and link against that booking record, for the same period as the booking itself.
 
 - Account and profile data: for the duration of your account's existence, and for a reasonable period thereafter to handle disputes or legal claims.
 
