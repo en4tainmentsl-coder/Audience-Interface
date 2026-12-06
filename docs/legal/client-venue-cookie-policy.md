@@ -1,4 +1,4 @@
-<!-- STATUS BANNER -- do not remove. See docs/legal/README.md -->
+<!-- STATUS BANNER: do not remove. See docs/legal/README.md -->
 > **STATUS: DRAFT. NOT PUBLISHED. NOT LAWYER-REVIEWED.**
 >
 > This document is the working source of truth for its final published
@@ -101,15 +101,3 @@ If you have questions about our use of cookies, please contact:
 - Added a new Section 7 explicitly mapping cookie categories to their PDPA legal basis (consent vs. contractual necessity) and cross-referencing the cross-border transfer disclosure.
 
 - Renumbered subsequent sections accordingly.
-
----
-
-## Provenance
-
-Converted from `Web_Venue_Cookie_Policy_PDPA_Revised.docx` on 2026-11-01, the PDPA-revised draft that supersedes
-the earlier `.txt` original. The `.txt` versions are **not** in this repo
-deliberately — keeping both is how the calendar disclosure was silently lost
-during the last revision.
-
-The change log at the end of this document records the PDPA alignment revision
-made before conversion. Changes made after 2026-11-01 are in git history.

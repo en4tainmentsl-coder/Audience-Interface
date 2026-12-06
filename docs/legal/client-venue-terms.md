@@ -1,4 +1,4 @@
-<!-- STATUS BANNER -- do not remove. See docs/legal/README.md -->
+<!-- STATUS BANNER: do not remove. See docs/legal/README.md -->
 > **STATUS: DRAFT. NOT PUBLISHED. NOT LAWYER-REVIEWED.**
 >
 > This document is the working source of truth for its final published
@@ -227,15 +227,3 @@ For questions regarding these Terms, please contact:
 
 - The service fee charged to Clients and Venues is now named the **En4tainment Service Fee** throughout, matching the Talent-side documents and the name shown in the product. No change to the rate, the base, or any obligation.
 - Earlier change log entries are left in the wording used at the time and are deliberately not rewritten.
-
----
-
-## Provenance
-
-Converted from `Web_Venue_Terms_and_Conditions_PDPA_Revised.docx` on 2026-11-01, the PDPA-revised draft that supersedes
-the earlier `.txt` original. The `.txt` versions are **not** in this repo
-deliberately — keeping both is how the calendar disclosure was silently lost
-during the last revision.
-
-The change log at the end of this document records the PDPA alignment revision
-made before conversion. Changes made after 2026-11-01 are in git history.
