@@ -99,6 +99,11 @@ silence is an omission, a false claim is a misrepresentation.
 published. It is the only thing standing between a draft and someone pasting
 it onto a live page.
 
+**No HTML comments in these documents.** `react-markdown` does not render raw
+HTML and does not drop it either — it passes it through as text, so a comment
+is printed on the page. A `<!-- STATUS BANNER -->` marker did exactly that at
+`/agreement` on 2026-12-06. The visible blockquote banner is the marker.
+
 ## Known inaccuracies
 
 **Talent-document items moved** to
