@@ -81,7 +81,7 @@ This Policy is intended to comply with the Personal Data Protection Act, No. 9 o
 
 **3.3 Information from Third Parties**
 
-- If you choose to sign in using Google OAuth, we receive your name, email address, and profile photo from Google, and (where you grant the relevant scope) limited Google Calendar access used solely to create or remove calendar events tied to confirmed bookings.
+- If you choose to sign in using Google OAuth, we receive your name, email address, and profile photo from Google.
 
 - Payment confirmation data from our payment processor once a transaction is processed.
 
@@ -113,7 +113,7 @@ Under Schedule I of the PDPA, we rely on the following legal bases, depending on
 
 - Performance of a contract — to provide the marketplace services you request, including account creation, bookings, and payments.
 
-- Consent — for optional features such as Google Calendar sync, marketing communications, and non-essential cookies. Consent may be withdrawn at any time.
+- Consent — for optional features such as marketing communications and non-essential cookies. Consent may be withdrawn at any time.
 
 - Legitimate interests — for fraud prevention, platform security, service improvement, and dispute resolution, balanced against your rights and interests.
 
@@ -153,7 +153,7 @@ We engage the following categories of Sub-processors to operate the Website. Eac
 
 - Resend — delivery of transactional email, including booking and quote notifications and account notices.
 
-- Google — where you opt in to Google Sign-In or Google Calendar integration.
+- Google — where you sign in using Google Sign-In.
 
 - Cloudflare — content delivery, website hosting infrastructure, and encrypted private storage of verification documents.
 
