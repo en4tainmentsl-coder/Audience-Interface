@@ -157,7 +157,7 @@ We engage the following categories of Sub-processors to operate the Website. Eac
 
 - Cloudflare — content delivery, website hosting infrastructure, and encrypted private storage of verification documents.
 
-- A third-party infrastructure provider — hosting for our internal administration system, used to review profiles and verification documents.
+- RackNerd LLC — virtual private server infrastructure hosting our internal administrative system, used for identity-document review and platform operations, and holding our database backups. Located in the United States.
 
 **6.3 Legal and Business Transfers**
 
@@ -174,7 +174,7 @@ We engage the following categories of Sub-processors to operate the Website. Eac
 <tbody>
 <tr class="odd">
 <td><p><strong>PDPA NOTE — Section 26 basis</strong></p>
-<p>Some of our Sub-processors (including Supabase, hosted in the ap-south-1 / Mumbai region, and Cloudinary) store or process data on servers located outside Sri Lanka. REAP Holdings is a private-sector controller, not a public authority, and accordingly relies on Section 26(3)(b) of the PDPA: the transfer is necessary for the performance of our contract with you — to provide the account, booking, and payment services you request. We take reasonable contractual and technical steps with our Sub-processors, including Row-Level Security and encryption, to ensure recipients maintain a standard of protection materially equivalent to that required under the PDPA.</p></td>
+<p>Some of our Sub-processors (including Supabase, hosted in the ap-south-1 / Mumbai region, Cloudinary, and RackNerd LLC in the United States) store or process data on servers located outside Sri Lanka. REAP Holdings is a private-sector controller, not a public authority, and accordingly relies on Section 26(3)(b) of the PDPA: the transfer is necessary for the performance of our contract with you — to provide the account, booking, and payment services you request. We take reasonable contractual and technical steps with our Sub-processors, including Row-Level Security and encryption, to ensure recipients maintain a standard of protection materially equivalent to that required under the PDPA.</p></td>
 </tr>
 </tbody>
 </table>
@@ -192,6 +192,12 @@ Consistent with Section 9 of the PDPA, we retain Personal Data only for as long 
 - Messages between users: retained for the duration of the relevant booking relationship plus a reasonable retention window for dispute resolution.
 
 - Audit logs: retained as an immutable record for security and compliance purposes.
+
+- Contact form submissions: deleted automatically 6 months after submission. This includes the sender's IP address and browser user-agent string, which are kept for abuse prevention and rate limiting.
+
+- Email delivery records: for each message we send you we record the outcome — sent, delivered, delayed, bounced or complained — with the recipient address and, where a message bounces, the reason. These are deleted automatically 12 months after the record is created. We do not record whether you opened an email or clicked a link in it.
+
+- Scheduled job logs: the run history of our automated maintenance jobs, retained for 30 days.
 
 Upon expiry of the applicable retention period, Personal Data is securely deleted or anonymised. Certain records — in particular financial, payout, and tax-related records — may be subject to a legal-hold retention obligation under Sri Lankan law notwithstanding an erasure request; where this applies, we will inform you of the specific legal basis for retaining that data.
 

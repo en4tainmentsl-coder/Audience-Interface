@@ -150,14 +150,11 @@ Testing that means only allow-listed test users can sign in to En410 at all,
 capped at 100, with authorisations expiring 7 days after consent. Audience is
 unaffected — it requests no scopes. See `6hh4WRMmQchrv9g5`.
 
-### 2. Review sub-ratings do not exist
+### 2. Review sub-ratings — moved
 
-**[VERIFIED LIVE]** `reviews_star` has a single `rating` column, plus
-`comment` and `would_book_again`.
-
-Both `talent-privacy-policy.md` (3.4) and `talent-terms.md` (9) describe
-sub-ratings for stage presence, musical ability, professionalism, sound
-quality and audience response.
+Talent-only, and resolved 2026-12-06 in
+[`Talent_Interface/docs/legal/README.md`](https://github.com/en4tainmentsl-coder/Talent_Interface/tree/main/docs/legal).
+The Client/Venue documents never carried the claim.
 
 **Praveen 2026-10-19: delete the claim. Do not build the feature.**
 
@@ -180,47 +177,41 @@ verification.
 `client_payment_methods` stores a generic `gateway_token`, so the schema never
 contradicted either name — nothing would have caught this but reading.
 
-### 5. Sub-processors that are built and disclosed nowhere
+### 5. ~~Sub-processors that are built and disclosed nowhere~~ — PARTLY RESOLVED 2026-12-06
 
-- **Resend** — **[VERIFIED LIVE]** `email_deliveries.resend_id`; holds
-  recipient addresses, bounce reasons, complaint status. **Name it as a
-  sub-processor.**
-- **RackNerd LLC** — hosts the internal admin system and the database backups.
-  **Name it**, with this agreed wording and no more:
-  > RackNerd LLC — virtual private server infrastructure hosting our internal
-  > administrative system, used for identity-document review and platform
-  > operations, and holding our database backups.
+Resend was already named. **RackNerd LLC is now named**, with the agreed
+wording and no product name, version, hostname, IP or file path, and appears
+in the cross-border section as United States.
 
-  **No product name, no version, no hostname, no IP, no file paths.** Do not
-  name Directus — describe the function. **Location: USA**, which goes in the
-  cross-border section.
+**No encryption claim was written about the backups.** R2 encrypts stored
+objects at rest with AES-256 — confirmed from Cloudflare's documentation on
+2026-12-06 — but the dump is produced on the VPS before upload, and nobody has
+checked whether that local file persists, or persists unencrypted. Check the
+VPS side before any such sentence is added. Item 3 above is already one
+security claim that outran reality.
 
-  **STILL OPEN: are those backups encrypted at rest?** Do not write a security
-  claim about them until that is confirmed. Item 3 above is already one
-  security claim that outran reality.
+**Still undisclosed, still open:** `talent_profile_view`, `subscriptions`,
+`talent_contact`, `sensitive_asset_access_log`, `client_approvals`,
+`revenue_ledger`, and the `towns` location model.
 
-Also undisclosed and **[VERIFIED LIVE]** present: `talent_profile_view`
-(now admin-only as of 2026-11-01, so this is an internal-analytics disclosure
-rather than third-party sharing — but Clients must still be told it is
-collected), `subscriptions` (`plan_type`, `monthly_fee`,
-`subscription_status` — a recurring billing model in no document), `towns` and
-the location model, `talent_contact`, `sensitive_asset_access_log`,
-`client_approvals`, `revenue_ledger`, `contact_submissions`.
+### 6. ~~Retention periods are vague where real figures exist~~ — RESOLVED 2026-12-06
 
-### 6. Retention periods are vague where real figures exist
+**[VERIFIED LIVE 2026-12-06]** against `cron.job` and the function bodies, not
+from recollection:
 
-**[VERIFIED LIVE]** Four cron jobs are running:
-
-| Job | Schedule | Effect |
+| Job | Schedule (UTC) | Effect |
 |---|---|---|
-| `expire-quote-requests` | hourly :05 | `open` → `expired`. **Does not delete** |
-| `purge-contact-submissions` | daily 19:30 | deletes after **6 months** |
-| `purge-email-deliveries` | daily 19:45 | deletes after **12 months** |
-| `prune-cron-history` | daily 20:00 | 30 days |
+| `expire-quote-requests` | hourly at :05 | sets `open` → `expired`. **Deletes nothing** |
+| `purge-contact-submissions` | daily 19:30 | deletes `contact_submissions` after **6 months** |
+| `purge-email-deliveries` | daily 19:45 | deletes `email_deliveries` after **12 months** |
+| `prune-cron-history` | daily 20:00 | deletes `cron.job_run_details` after **30 days** |
 
-The two purges are genuine retention mechanisms disclosed nowhere. Put the
-concrete figures in the retention tables. A real number beats "a reasonable
-period" both for compliance and for the reader.
+All four are active. The real figures are now in the retention sections of
+both privacy policies.
+
+Also verified the same day: `email_deliveries` has no `opened_at` or
+`clicked_at` column, so the statement that opens and clicks are not recorded
+is true by construction rather than by policy.
 
 ### 7. Timing rules in the T&Cs do not match the system
 
