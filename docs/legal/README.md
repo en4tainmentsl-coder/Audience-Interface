@@ -1,8 +1,12 @@
 # Legal documents
 
-The public-facing legal documents for En4tainment (Client/Venue, on the
-website) and En410 (Talent, in the app), kept here so they change in the same
-place and the same PR as the behaviour they describe.
+The public-facing legal documents for Clients and Venues, on the website.
+
+The Talent documents moved to
+[`Talent_Interface/docs/legal/`](https://github.com/en4tainmentsl-coder/Talent_Interface/tree/main/docs/legal)
+on 2026-12-06 — each set now lives in the repo whose behaviour it describes, so
+a change to that behaviour and the document describing it can ride in one PR.
+Their history before that date is in this repo.
 
 **Nothing in this folder is published.** See Status below.
 
@@ -13,16 +17,36 @@ place and the same PR as the behaviour they describe.
 | [`client-venue-privacy-policy.md`](./client-venue-privacy-policy.md) | Clients and Venues | www.en4tainment.com |
 | [`client-venue-cookie-policy.md`](./client-venue-cookie-policy.md) | Clients and Venues | www.en4tainment.com |
 | [`client-venue-terms.md`](./client-venue-terms.md) | Clients and Venues | www.en4tainment.com |
-| [`talent-privacy-policy.md`](./talent-privacy-policy.md) | Talent | En410 (app.en4tainment.com) |
-| [`talent-terms.md`](./talent-terms.md) | Talent | En410 (app.en4tainment.com) |
 
-All five are the `PDPA_Revised` drafts, converted 2026-11-01. The five earlier
-`.txt` originals are deliberately **not** here. Keeping both versions is how
-the Talent calendar disclosure was silently dropped during the last revision —
-two sources, one of them stale, and nothing to say which was current.
+All three are `PDPA_Revised` drafts, converted 2026-11-01. The earlier `.txt`
+originals are deliberately **not** here. Keeping both versions is how the
+Talent calendar disclosure was silently dropped during the last revision — two
+sources, one of them stale, and nothing to say which was current.
 
 There is no Talent cookie policy. En410 is a PWA using local storage rather
 than cookies; that is covered in the Talent privacy policy instead.
+
+---
+
+## ⚠️ Changes that must be made in BOTH repos
+
+These sections say the same thing here and in the Talent documents. Changing
+one and not the other is how the calendar disclosure was lost once already.
+**When you change any of these, open a PR in both repos in the same sitting.**
+
+| What changes | Here | Twin in Talent_Interface |
+|---|---|---|
+| Controller identity — registered name, number, address, and the `[REGISTERED ADDRESS]` / `[REGISTRATION NUMBER]` / `[CITY]` placeholders | all three files | `talent-privacy-policy.md`, `talent-terms.md` |
+| Sub-processor list | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §6.2 |
+| Cross-border transfer basis (Supabase Mumbai, Cloudinary, RackNerd USA) | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §7 |
+| Retention periods, including the cron-job figures | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §8 |
+| Security claims | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §9 |
+| Rights procedure and the right to complain to the Authority | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §10 |
+| Contact addresses (`privacy@`, `info@`) and response times | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §15 |
+| Changes-to-policy and re-consent mechanism | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §14 |
+
+Client/Venue-only, with no twin: cookies and the cookie banner, venue Business
+Registration documents, and the client payment path.
 
 ## Status
 
@@ -76,6 +100,12 @@ published. It is the only thing standing between a draft and someone pasting
 it onto a live page.
 
 ## Known inaccuracies
+
+**Talent-document items moved** to
+[`Talent_Interface/docs/legal/README.md`](https://github.com/en4tainmentsl-coder/Talent_Interface/tree/main/docs/legal)
+on 2026-12-06 — sub-ratings, the RackNerd naming, retention figures and the
+48-hour timing rule all have a Talent twin and are tracked there too. Items
+below apply to the Client/Venue documents.
 
 Found in the audit of 2026-10-19. Items marked **[VERIFIED LIVE]** were
 queried against the database, not inferred. **These must be resolved before
