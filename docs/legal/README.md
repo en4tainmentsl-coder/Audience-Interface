@@ -213,15 +213,25 @@ Also verified the same day: `email_deliveries` has no `opened_at` or
 `clicked_at` column, so the statement that opens and clicks are not recorded
 is true by construction rather than by policy.
 
-### 7. Timing rules in the T&Cs do not match the system
+### 7. ~~Timing rules in the T&Cs do not match the system~~ — RESOLVED 2026-12-06
 
-**[VERIFIED LIVE]** `set_request_responds_by` enforces a **120-hour (5-day)**
-minimum lead time before the event for authenticated non-admins, and
-`responds_by = greatest(now+2h, least(created_at+48h, starts_at-72h))` — a
-48-hour response window, where 120 = 48 + 72.
+The 48-hour cancellation notice described nothing. Cancellation is **flat, not
+tiered by notice period** (settled 2026-10-25): a Client or Venue who cancels
+receives 80% of the performance charges back whenever they cancel, and a
+Talent cancellation gives the Client a full refund with REAP Holdings bearing
+the payment processing fee. No 48-hour rule exists anywhere, and
+`cancel-booking` is unbuilt.
 
-Both T&C documents say cancellations "must generally be made at least 48 hours
-in advance". Check that against the cancellation-tier model before publishing.
+Item 12 now states the 0.80 identity in the form settled for the T&Cs, rather
+than the itemised formula.
+
+**Also fixed:** items 11 and 12 both referred to the "Artist Performance
+Agreement", which was deleted on 2026-12-06 when `ARTIST_AGREEMENT` was
+retired. Both references now point to the Quote and the generated contract.
+
+The 120-hour minimum lead time enforced by `set_request_responds_by` is a
+*quote request* rule, not a cancellation rule. The README previously ran the
+two together. They are unrelated.
 
 ### 8. ~~Commission is described as a deduction, not a markup~~ — RESOLVED 2026-11-29
 

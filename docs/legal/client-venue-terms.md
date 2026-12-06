@@ -83,9 +83,9 @@ The Service also has a companion mobile experience, En410, used by Talent to man
 
 10. Talent may respond with a Quote specifying the quoted amount, any travel or equipment fees, and applicable terms.
 
-11. A Booking is formed when a Client or Venue accepts a Quote through the Website. Acceptance creates a binding engagement between the Client/Venue and the Talent, subject to these Terms and any additional terms set out in the applicable Artist Performance Agreement or contract generated for that Booking.
+11. A Booking is formed when a Client or Venue accepts a Quote through the Website. Acceptance creates a binding engagement between the Client/Venue and the Talent, subject to these Terms and to any additional terms set out in the Quote or in the contract generated for that Booking.
 
-12. Cancellation terms, rescheduling policies, and any applicable fees are as set out at the time of Booking and in the Artist Performance Agreement. Cancellations by Talent must generally be made at least 48 hours in advance of the event; repeated late cancellations may result in account suspension.
+12. If you cancel a confirmed Booking, you receive a refund of 80% of the performance charges for that Booking — the Talent's fee together with any travel, meals and accommodation amounts quoted. The En4tainment Service Fee and the payment processing fee are not refunded. This applies whenever you cancel; there is no sliding scale by notice period. If instead the Talent cancels, you receive a full refund of everything you paid for that Booking, including the payment processing fee, which REAP Holdings bears. Rescheduling a confirmed Booking requires the agreement of both parties.
 
 13. REAP Holdings may, at its discretion, assist with dispute resolution between parties to a Booking but is not obligated to act as arbitrator and does not guarantee any particular outcome.
 
