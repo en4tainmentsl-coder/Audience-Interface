@@ -76,6 +76,7 @@ Verified-wrong assumptions live in [`corrections.md`](./corrections.md).
 | D-057 | A favourite belongs to the signed-in account, not to a profile | Settled, implemented |
 | D-058 | How a talent answers a quote request: send a fixed-fee quote, or decline | Settled, implemented |
 | D-059 | Two of three named reviewers; signatures scoped to a review cycle | Settled, implemented |
+| D-060 | What a profile edit costs after approval: four tiers, and identity fields locked | Settled 2026-12-11 — enforcement not yet built |
 
 ---
 
@@ -1851,6 +1852,80 @@ been built. Open: Todoist `6j4f84JmQ4xRc9x5`.
   him signing; it does not touch that grant.
 
 ---
+
+## D-060 — What a profile edit costs after approval: four tiers, and identity fields locked
+
+**Date:** 2026-12-11
+**Status:** Settled. Enforcement not yet built — see the plan below.
+**Source:** Praveen, 2026-11-24 (the tiering principle) and 2026-12-10 (identity locked, no KYC re-check on edits). Todoist `6j4gJ39Gwv96hRXX`, `6j45G7mfCGp29m2X`, `6j4f84JmQ4xRc9x5`. Design: `docs/superpowers/specs/2026-12-10-d033p4-pending-profile-edits-design.md`. Plan: `docs/superpowers/plans/2026-12-11-d033p4-pending-profile-edits.md`.
+
+**The problem.** D-033 point 4 says an edit to an approved profile goes back to review and the last approved version stays live. Nothing enforces it. Once it is enforced naively, every change costs a full 2-of-3 round — so correcting a typo in a bio would cost the same as changing a NIC.
+
+**The test for which tier a field belongs in: what a change can do to someone OTHER than the talent.** Not how often they want to change it.
+
+### The four tiers
+
+| Tier | Meaning | Governed by |
+|---|---|---|
+| `review` | Client-visible; the platform vouched for it | Two distinct approvals (D-054, D-059) |
+| `free` | Changeable at will | Its own mechanism, not review |
+| `secure` | A reviewer could not verify it, so approval is ceremony rather than safety | Its own confirmation control |
+| `locked` | Immutable once the profile is approved | Not editable through the app at all |
+
+A fifth label, `system`, covers columns no talent can write — set by triggers or pinned by `enforce_talent_trust_fields`. It exists so the map is exhaustive and the guard never has to consider them.
+
+### `profiles_talent`
+
+**`review`:** `stage_name`, `bio`, `short_bio`, `languages`, `type_of_performer`, `type_of_ensemble`, `url_trailer_video`, `url_live_performance_video`, `profile_photo_url`, `profile_photo_public_id`, `cover_photo_url`, `cover_photo_public_id`, `primary_genre_id`, `secondary_genre_id`, `tertiary_genre_id`, `base_town_id`, `primary_location`, `optional_location_1`, `optional_location_2`, `optional_location_3`, `optional_location_4`
+
+**`locked`:** `full_name`, `date_of_birth`
+
+**`secure`:** `deletion_requested_at` (runs through `request-deletion`)
+
+**`system`:** `id`, `user_id`, `rating`, `profile_status`, `is_verified`, `is_public`, `approval_status`, `created_at`, `updated_at`, `en4tainment_profile_id`, `is_featured`, `feature_sort_order`, `featured_by`, `featured_at`, `featured_expires_at`, `rejection_reason`, `rejection_note`, `reviewed_at`, `reviewed_by`, `review_cycle`, `base_latitude`, `base_longitude`
+
+### `talent_contact`
+
+**`secure`:** `email`, `mobile` — cross-channel confirmation, Todoist `6j4gJ3F4v6fq53VX`. **`system`:** `talent_id`, `created_at`.
+
+### `talent_identity`
+
+**`locked`:** `nic_hash`, `nic_last_four`, `nic_front_public_id`, `nic_back_public_id`, `nic_storage_bucket`. Replacing a NIC image after approval invalidates the verification as surely as changing the number, so the images go with it.
+
+**`system`:** everything else — `id`, `talent_id`, `kyc_status`, `verified_by`, `verified_at`, `reviewed_by`, `reviewed_at`, `created_at`, `updated_at`, `kyc_deletion_requested_at`, `kyc_retention_expires_at`, `kyc_legal_hold`.
+
+### `talent_rates`
+
+**`free`:** `amount` — already held by the per-category 30-day cooldown, the Rs 1,000 floor and the immutability pin. A second, heavier gate on top of those is the wrong answer. **`system`:** `id`, `talent_id`, `category`, `rate_updated_at`, `created_at`.
+
+### Why identity fields are locked rather than reviewed
+
+Praveen decided 2026-12-10 that an edit review requires **no KYC re-check**. `record_talent_review_as` refuses an approval unless that reviewer has opened both NIC sides within 30 minutes; dragging a reviewer through the document viewer to approve a bio correction is heavy, writes sensitive-document access rows for no reason, and is PDPA-relevant.
+
+Locking the identity fields is what makes that safe. If nothing an edit can touch could invalidate the verification, no edit review needs the NIC gate, and the two kinds of approval do not quietly differ in strength. A genuine legal-name or NIC change goes through Praveen out of band.
+
+### The locations ruling
+
+`base_town_id` and the secondary locations are **`review`**. A base-town change moves what every future client pays for travel, which is the price-bearing test exactly.
+
+**The counter-argument, recorded because it is good:** a reviewer cannot verify where someone lives, which is the same shape as bank details — a check that looks like one but is not. The alternative was `free` with its own 30-day cooldown, mirroring rates, which would protect clients from per-booking gaming better than review does. Rejected for now as new code outside the January plan. Revisit if travel figures are ever disputed in practice.
+
+This does not contradict the 2026-10-04 decision that talent may place secondary locations to widen their free-travel zone, and that no anti-gaming rule applies. They still may; the change is simply seen.
+
+### The Directus overlap — stated plainly, not papered over
+
+`base_latitude` and `base_longitude` are **derived** by `set_talent_base_coordinates` from `base_town_id`, so they are `system` from the talent's side. But both sit in `z_directus_column_scope`'s allow-list for `profiles_talent`, which means **an admin can move a price-bearing field from the Directus panel with no review.**
+
+Decided 2026-12-11: **leave the allow-list as it is.** An admin correcting a bad town centroid is legitimate, and the Directus activity log records who did it.
+
+The consequence, which the guard migration's comment must NOT overstate: the talent-side guard keys on `auth.uid()` and the Directus guard keys on `current_user`, and they cover each other for *content* fields only. They do not cover each other for the derived coordinates. That is an accepted gap, not an oversight.
+
+### Enforcement
+
+In **one place** — a trigger reading the `review` list, in the same shape as `enforce_directus_column_scope`, which takes its allowed columns as `tg_argv[0]`. A tier enforced only in the form is not enforced, and a field in the wrong tier is a security hole. This table is the authority; the trigger argument and `ProfileEditor`'s split must both be derived from it rather than maintained separately.
+
+---
+
 # Open Decisions
 
 These are not settled. Each links to its Todoist task. When one is resolved it moves up into the numbered register above and is deleted from this list.
