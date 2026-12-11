@@ -1872,7 +1872,7 @@ been built. Open: Todoist `6j4f84JmQ4xRc9x5`.
 | `secure` | A reviewer could not verify it, so approval is ceremony rather than safety | Its own confirmation control |
 | `locked` | Immutable once the profile is approved | Not editable through the app at all |
 
-A fifth label, `system`, covers columns no talent can write — set by triggers or pinned by `enforce_talent_talent_trust_fields`. It exists so the map is exhaustive and the guard never has to consider them.
+A fifth label, `system`, covers columns no talent can write — set by triggers or pinned by `enforce_talent_trust_fields`. It exists so the map is exhaustive and the guard never has to consider them.
 
 ### `profiles_talent`
 
