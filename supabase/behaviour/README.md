@@ -41,3 +41,4 @@ would try to execute these and report the deliberate `RAISE` as a failure.
   does `set local role authenticated` with a `request.jwt.claims` setting.
 - **Results accumulate in a text variable, not a temp table.** A switched role
   has no privileges on a temp table the session owner created.
+A new file created in the editor usually has no trailing newline. Add one before committing, or `cat` will run the final `end $$;` into the shell prompt and Postgres will report `42601: unterminated dollar-quoted string`.
