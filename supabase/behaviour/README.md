@@ -16,6 +16,10 @@ Paste it into the Supabase SQL editor and run it. Each script:
   **`P0001 RESULTS` is a pass, not a failure.** Read the lines under it.
 - resolves its own fixtures from live data rather than hardcoding row ids, and
   says so if the data it needs is not there.
+- **Copy from the editor tab, not from `cat` output.** These files are long and
+the last line is always `end $$;`. Copying from a terminal risks losing it to
+the shell prompt, and the error you get back — `unterminated dollar-quoted
+string` — points at the top of the file rather than the missing end.
 
 ## Why not `supabase/tests/`
 
