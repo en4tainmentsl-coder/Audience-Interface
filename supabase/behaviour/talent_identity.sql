@@ -12,13 +12,19 @@
 -- and erase-talent actually use, which is precisely why this guard, unlike
 -- guard_talent_review_tier, does not exempt it.
 --
--- CASE 8 ASSERTS 23514, NOT 42501, AND THAT IS NOT A MISTAKE. It pins a
--- separate defect in erase-talent: nulling one NIC reference on a verified
--- talent violates talent_identity_complete_when_submitted_check, because
--- neither of that CHECK's escapes holds yet at erase-talent/index.ts:201.
--- Asserting 23514 is what proves the guard is not the thing refusing it. If
--- that defect is fixed, this case should start returning no error and the
--- expectation here must change with it.
+-- CASE 8 ASSERTS 23514, NOT 42501, AND THAT IS NOT A MISTAKE. A lone NULL on a
+-- locked column passes this guard -- erasure must be able to clear these
+-- fields -- and is then refused by
+-- talent_identity_complete_when_submitted_check, because for a verified talent
+-- none of that CHECK's three arms holds mid-clear: the status is not
+-- 'pending', the deletion flag is not yet set, and one field has just gone
+-- null. Asserting 23514 rather than 42501 is what proves the guard is not the
+-- thing refusing it.
+--
+-- That refusal is WHY erase-talent writes its clears as a single update
+-- carrying kyc_deletion_requested_at (Talent_Interface #164, 2026-12-22). It
+-- is a permanent property of the schema, not a defect awaiting a fix. Do not
+-- change this expectation to "accepted".
 
 do $$
 declare
@@ -125,8 +131,9 @@ begin
   end;
   set local en4.admin_override = 'off';
 
-  -- 8. Documents the erase-talent:201 defect. Expects the CHECK (23514), NOT
-  --    the guard (42501). Read the header before changing this expectation.
+  -- 8. A lone NULL passes the guard and is then refused by the CHECK. This is
+  --    why erase-talent clears its columns in one update together with the
+  --    deletion flag (#164). Expects 23514, NOT 42501. See the header.
   begin
     update public.talent_identity set nic_front_public_id = null
      where talent_id = appr_talent;
