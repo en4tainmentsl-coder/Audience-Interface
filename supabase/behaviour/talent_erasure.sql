@@ -18,6 +18,10 @@
 --
 -- Case 11 exercises the kyc_legal_hold branch, which nothing else does.
 --
+-- Cases 12 and 13 cover 20261222013000: talent_rates is deleted, and the
+-- audit record says so. Before that migration both FAIL — the rows survive
+-- and the record names only four tables.
+--
 -- Fixtures are resolved by lookup, never hardcoded.
 
 do $$
@@ -31,6 +35,7 @@ declare
   v_sibling   integer;
   v_queued    integer;
   v_n         integer;
+  v_rates_before integer;
   v_state     record;
   r           record;
 begin
@@ -113,6 +118,11 @@ begin
     v_results := v_results || E'\n' || 'FAIL' ||
       '   3  negative control refused by the WRONG thing: ' || sqlstate || ' ' || sqlerrm;
   end;
+
+  -- Every talent has rate rows: talent_rates_seed fires on profiles_talent
+  -- insert. Captured before the erasure so case 12 cannot pass vacuously.
+  select count(*) into v_rates_before
+    from public.talent_rates tr where tr.talent_id = v_t1;
 
   -- 4 ── Erasure completes for a talent past 'pending'. This is the defect.
   begin
@@ -217,5 +227,29 @@ begin
     end;
   end if;
 
+  -- 12 ── The rate card is deleted. Decided 2026-12-22: talent_rates is
+  --       current-state like the other four deleted tables, nothing in the
+  --       schema has a foreign key to it, and historical money lives on
+  --       quotes and bookings. Before 20261222013000 it survived an erasure
+  --       and was named in neither list.
+  select count(*) into v_n
+    from public.talent_rates tr where tr.talent_id = v_t1;
+  v_results := v_results || E'\n'
+    || case when v_rates_before > 0 and v_n = 0 then 'PASS'
+            when v_rates_before = 0            then 'SKIP'
+            else 'FAIL' end
+    || '  12  talent_rates deleted (before: ' || v_rates_before
+    || ', after: ' || v_n || ')';
+
+  -- 13 ── The erasure RECORD says so. A s.16 entry that under-reports what
+  --       was erased is the half that matters.
+  select count(*) into v_n
+    from public.audit_log a
+   where a.record_id = v_t1
+     and a.action = 'erase'
+     and jsonb_exists(a.new_values -> 'rows_deleted_from', 'talent_rates');
+  v_results := v_results || E'\n'
+    || case when v_n >= 1 then 'PASS' else 'FAIL' end
+    || '  13  audit record names talent_rates in rows_deleted_from';
   raise exception 'RESULTS %', v_results;
 end $$;
