@@ -173,7 +173,7 @@ We engage the following categories of Sub-processors to operate the Website. Eac
 <tbody>
 <tr class="odd">
 <td><p><strong>PDPA NOTE — Section 26 basis</strong></p>
-<p>Some of our Sub-processors (including Supabase, hosted in the ap-south-1 / Mumbai region, Cloudinary, and RackNerd LLC in the United States) store or process data on servers located outside Sri Lanka. REAP Holdings is a private-sector controller, not a public authority, and accordingly relies on Section 26(3)(b) of the PDPA: the transfer is necessary for the performance of our contract with you — to provide the account, booking, and payment services you request. We take reasonable contractual and technical steps with our Sub-processors, including Row-Level Security and encryption, to ensure recipients maintain a standard of protection materially equivalent to that required under the PDPA.</p></td>
+<p>Some of our Sub-processors (including Supabase, hosted in the ap-south-1 / Mumbai region, Cloudinary, Cloudflare, which stores identity and business registration documents in the European Union, and RackNerd LLC in the United States) store or process data on servers located outside Sri Lanka. REAP Holdings is a private-sector controller, not a public authority, and accordingly relies on Section 26(3)(b) of the PDPA: the transfer is necessary for the performance of our contract with you — to provide the account, booking, and payment services you request. We take reasonable contractual and technical steps with our Sub-processors, including Row-Level Security and encryption, to ensure recipients maintain a standard of protection materially equivalent to that required under the PDPA.</p></td>
 </tr>
 </tbody>
 </table>

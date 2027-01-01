@@ -495,7 +495,7 @@ The role carries `BYPASSRLS`. Note that `FORCE ROW LEVEL SECURITY` on a table ov
 **Decision.**
 
 - **Cloudinary** (cloud name `en4tainment`) — public assets only: avatars, covers, portfolio. All upload presets in signed mode, `allowed_formats` locked per preset.
-- **Cloudflare R2** bucket `en4tainment-sensitive` — KYC documents and venue business registration certificates.
+- **Cloudflare R2** bucket `en4tainment-sensitive-eu` (EU jurisdiction; replaced `en4tainment-sensitive`, deleted 2027-01-01) — KYC documents and venue business registration certificates.
 
 **Format note.** KYC identity documents (NIC front/back) may be **image or PDF**. Only venue BR copies are always PDF. Any review UI must handle both.
 
