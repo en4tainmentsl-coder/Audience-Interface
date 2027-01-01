@@ -102,16 +102,17 @@ begin
     out_text := out_text || '5 own_update_refused: PASS ' || sqlstate || E'\n';
   end;
 
-  -- 6. An empty proposed object is refused. Own id, row cleared first, so the
-  --    CHECK fires rather than the policy or the primary key.
+  -- 6. An empty proposed object is accepted since 20261212041000: it marks an
+  --    edit that holds only new photos. Cleared again so case 7 starts clean.
   delete from public.talent_profile_edits where talent_id = own_talent;
   begin
     insert into public.talent_profile_edits (talent_id, proposed)
     values (own_talent, '{}'::jsonb);
-    out_text := out_text || '6 empty_proposed_refused: FAIL (accepted)' || E'\n';
+    out_text := out_text || '6 photo_only_edit_accepted: PASS' || E'\n';
   exception when check_violation then
-    out_text := out_text || '6 empty_proposed_refused: PASS ' || sqlstate || E'\n';
+    out_text := out_text || '6 photo_only_edit_accepted: FAIL ' || sqlstate || E'\n';
   end;
+  delete from public.talent_profile_edits where talent_id = own_talent;
 
   -- 7. An edit cannot be submitted on another talent's behalf.
   begin
