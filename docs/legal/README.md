@@ -38,7 +38,7 @@ one and not the other is how the calendar disclosure was lost once already.
 |---|---|---|
 | Controller identity — registered name, number, address, and the `[REGISTERED ADDRESS]` / `[REGISTRATION NUMBER]` / `[CITY]` placeholders | all three files | `talent-privacy-policy.md`, `talent-terms.md` |
 | Sub-processor list | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §6.2 |
-| Cross-border transfer basis (Supabase Mumbai, Cloudinary, RackNerd USA) | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §7 |
+| Cross-border transfer basis (Supabase Mumbai, Cloudinary, Cloudflare EU, RackNerd USA) | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §7 |
 | Retention periods, including the cron-job figures | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §8 |
 | Security claims | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §9 |
 | Rights procedure and the right to complain to the Authority | `client-venue-privacy-policy.md` | `talent-privacy-policy.md` §10 |
