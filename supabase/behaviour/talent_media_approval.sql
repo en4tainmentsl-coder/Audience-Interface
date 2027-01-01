@@ -36,7 +36,7 @@ begin
 
   select t.id, t.user_id into v_unappr, v_unappr_user
     from public.profiles_talent t
-   where t.approval_status <> 'approved' order by t.id limit 1;
+   where t.approval_status in ('draft', 'rejected') order by t.id limit 1;
 
   select r.user_id into v_reviewer_a
     from public.reviewers r where r.revoked_at is null order by r.user_id limit 1;
@@ -46,7 +46,7 @@ begin
    order by r.user_id limit 1;
 
   if v_appr is null or v_unappr is null or v_reviewer_b is null then
-    raise exception 'RESULTS %', E'\nABORT  fixtures missing: need one approved talent, one unapproved talent, two active reviewers';
+    raise exception 'RESULTS %', E'\nABORT  fixtures missing: need one approved talent, one draft or rejected talent, two active reviewers';
   end if;
 
   -- 1 ── anon must hold nothing but SELECT. TRUNCATE is not subject to RLS,
@@ -118,12 +118,16 @@ begin
   v_results := v_results || E'\n' || case when v_stamp is null then 'PASS' else 'FAIL' end
     || '   7  approved_at supplied at insert is discarded';
 
-  -- 8 ── The talent cannot approve their own image. talent_media_manage_own is
-  --      an ALL policy, so without the pin the flag is self-settable.
+  -- 8 ── The talent cannot approve their own image. Since 20270101040000 a
+  --      talent session cannot update this table at all, so this is refused
+  --      outright rather than silently pinned.
   execute format('set local request.jwt.claims = %L',
     json_build_object('sub', v_appr_user, 'role', 'authenticated')::text);
   set local role authenticated;
-  update public.talent_media set approved_at = now() where id = v_id_pending;
+  begin
+    update public.talent_media set approved_at = now() where id = v_id_pending;
+  exception when insufficient_privilege then null;
+  end;
   reset role;
   set local request.jwt.claims = '{}';
   select approved_at into v_stamp from public.talent_media where id = v_id_pending;
@@ -134,9 +138,7 @@ begin
   execute format('set local request.jwt.claims = %L',
     json_build_object('sub', v_appr_user, 'role', 'authenticated')::text);
   perform set_config('en4.admin_override', 'on', true);
-  set local role authenticated;
   update public.talent_media set approved_at = now() where id = v_id_forced;
-  reset role;
   perform set_config('en4.admin_override', '', true);
   set local request.jwt.claims = '{}';
   select approved_at into v_stamp from public.talent_media where id = v_id_forced;
@@ -151,15 +153,16 @@ begin
   v_results := v_results || E'\n' || case when v_n = 0 then 'PASS' else 'FAIL' end
     || '  10  anon cannot read a pending image (rows: ' || v_n || ')';
 
-  -- 11 ── and still reads an approved one.
+  -- 11 ── and still reads an approved one on a public profile. An approved
+  --       image on a hidden profile is covered by review_freeze_and_photos.sql.
   set local role anon;
-  select count(*) into v_n from public.talent_media where id = v_id_live;
+  select count(*) into v_n from public.talent_media where id = v_id_forced;
   reset role;
   v_results := v_results || E'\n' || case when v_n = 1 then 'PASS' else 'FAIL' end
     || '  11  anon reads an approved image (rows: ' || v_n || ')';
 
   -- 12 ── The owner keeps seeing their own pending image, through
-  --       talent_media_manage_own. Permissive policies are OR'd.
+  --       talent_media_own_read. Permissive policies are OR'd.
   execute format('set local request.jwt.claims = %L',
     json_build_object('sub', v_appr_user, 'role', 'authenticated')::text);
   set local role authenticated;
@@ -179,22 +182,20 @@ begin
   v_results := v_results || E'\n' || case when v_n = 0 then 'PASS' else 'FAIL' end
     || '  13  another talent cannot read that pending image (rows: ' || v_n || ')';
 
-  -- 14 ── Removing an already-approved image needs no review, so the new
-  --       policies must not have taken deletion away.
+  -- 14 ── Removing an already-approved image needs no review, but it goes
+  --       through cloudinary-delete, which runs as service_role and destroys
+  --       the file as well. A direct delete would orphan it.
   insert into public.talent_media
     (talent_id, cloudinary_public_id, resource_type, media_type, sort_order)
   values (v_appr, 'harness/to-delete', 'image', 'gallery', 92)
   returning id into v_id_delete;
   update public.talent_media set approved_at = now() where id = v_id_delete;
-  execute format('set local request.jwt.claims = %L',
-    json_build_object('sub', v_appr_user, 'role', 'authenticated')::text);
-  set local role authenticated;
+  set local role service_role;
   delete from public.talent_media where id = v_id_delete;
   reset role;
-  set local request.jwt.claims = '{}';
   select count(*) into v_n from public.talent_media where id = v_id_delete;
   v_results := v_results || E'\n' || case when v_n = 0 then 'PASS' else 'FAIL' end
-    || '  14  talent can delete an approved image (rows left: ' || v_n || ')';
+    || '  14  cloudinary-delete can remove an approved image (rows left: ' || v_n || ')';
 
   -- 15 ── The apply stamps the images the edit carried. Under the
   --       one-pending-edit rule, any unapproved image on an approved profile

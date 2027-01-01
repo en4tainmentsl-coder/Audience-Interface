@@ -19,11 +19,11 @@ begin
 
   select t.id, t.user_id into unap_talent, unap_user
     from public.profiles_talent t join public.profiles_users u on u.id = t.user_id
-   where t.approval_status <> 'approved' and u.role = 'talent'
+   where t.approval_status in ('draft', 'rejected') and u.role = 'talent'
    order by t.created_at limit 1;
 
   if appr_talent is null or unap_talent is null then
-    raise exception 'RESULTS skipped: needs one approved and one unapproved talent.';
+    raise exception 'RESULTS skipped: needs one approved talent and one draft or rejected one. A profile under review is frozen too, since 20270101040000.';
   end if;
 
   execute format('set local request.jwt.claims = %L',
