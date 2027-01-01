@@ -66,6 +66,7 @@ begin
   end;
   reset role;
 
+  update public.profiles_talent set type_of_ensemble = 'guitar by Nimal' where id = a_id;
   update public.profiles_users set phone = '0770000000', date_of_birth = '1990-01-01' where id = a_user;
   insert into public.talent_contact (talent_id, email, mobile)
   values (a_id, 'Contact-A@harness.test', '0770000001')
@@ -131,6 +132,9 @@ begin
      and a.new_values -> 'rows_deleted_from' ? 'talent_profile_edits'
      and a.new_values -> 'account_erased' = 'true'::jsonb;
   out_text := out_text || '13 audit_record_says_so: ' || case when n >= 1 then 'PASS' else 'FAIL' end || E'\n';
+
+  select count(*) into n from public.profiles_talent where id = a_id and type_of_ensemble = '';
+  out_text := out_text || '16 line_up_cleared: ' || case when n = 1 then 'PASS' else 'FAIL' end || E'\n';
 
   -- erase-talent is safe to run again if closing the sign-in failed.
   begin
