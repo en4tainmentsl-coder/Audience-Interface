@@ -108,7 +108,7 @@ begin
   v_results := v_results || E'\n' || case when v_n = 0 then 'PASS' else 'FAIL' end
     || '   4  anon still cannot read a pending image (rows: ' || v_n || ')';
 
-  -- 5 ── The owner still sees their own, through talent_media_manage_own.
+  -- 5 ── The owner still sees their own, through talent_media_own_read.
   execute format('set local request.jwt.claims = %L',
     json_build_object('sub', v_appr_user, 'role', 'authenticated')::text);
   set local role authenticated;

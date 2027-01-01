@@ -57,6 +57,12 @@ begin
       'RESULTS skipped: needs one approved and one unapproved talent, each with a complete talent_identity row.';
   end if;
 
+  -- A profile under review is locked too since 20270101040000, so case 6 needs
+  -- this one to be a draft whatever it is today. Rolled back with the rest.
+  perform set_config('en4.admin_override', 'on', true);
+  update public.profiles_talent set approval_status = 'draft' where id = unap_talent;
+  perform set_config('en4.admin_override', 'off', true);
+
   out_text := out_text || 'fixtures approved=' || appr_talent
                        || ' unapproved=' || unap_talent || E'\n';
 
@@ -107,8 +113,8 @@ begin
     out_text := out_text || '5 unlocked_column_allowed: FAIL ' || sqlstate || E'\n';
   end;
 
-  -- 6. ANTI-GOAL. The lock follows verification, it is not a property of the
-  --    column: an unapproved talent must still be able to supply a NIC.
+  -- 6. ANTI-GOAL. The lock follows submission, it is not a property of the
+  --    column: a talent still drafting must be able to supply a NIC.
   begin
     update public.talent_identity set nic_hash = 'probe-unapproved-hash'
      where talent_id = unap_talent;
