@@ -263,20 +263,27 @@ as $$
        and s.decrypted_secret = p_key);
 $$;
 
+-- plpgsql on purpose. Postgres checks the body of a `language sql` function when it
+-- is created, and pg_net is not in the migrations, so CI's fresh database has no
+-- net schema. check_job_freshness is written the same way.
 create or replace function public.run_profile_expiry()
 returns bigint
-language sql
+language plpgsql
 security definer
 set search_path = ''
 as $$
-  select net.http_post(
+declare
+  v_key text;
+begin
+  select s.decrypted_secret into v_key
+    from vault.decrypted_secrets s where s.name = 'profile_expiry_key';
+
+  return net.http_post(
     url     := 'https://sqovyodycuyajmumcjnn.supabase.co/functions/v1/expire-profiles',
     body    := '{}'::jsonb,
-    headers := jsonb_build_object(
-      'Content-Type', 'application/json',
-      'x-expiry-key', (select s.decrypted_secret from vault.decrypted_secrets s
-                        where s.name = 'profile_expiry_key')),
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-expiry-key', v_key),
     timeout_milliseconds := 120000);
+end;
 $$;
 
 -- Called only after a clean run. The first call registers the job, and from then
