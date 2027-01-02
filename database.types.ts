@@ -220,6 +220,13 @@ export type Database = {
             referencedRelation: "profiles_talent"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "Availability_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       bookings: {
@@ -409,6 +416,13 @@ export type Database = {
             columns: ["talent_id"]
             isOneToOne: false
             referencedRelation: "profiles_talent"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "Bookings_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -660,6 +674,13 @@ export type Database = {
             columns: ["talent_id"]
             isOneToOne: false
             referencedRelation: "profiles_talent"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "Contracts_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -3676,6 +3697,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "quote_requests_preferred_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "QuoteRequests_client_user_id_fkey"
             columns: ["client_user_id"]
             isOneToOne: false
@@ -3810,6 +3838,13 @@ export type Database = {
             referencedRelation: "profiles_talent"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "Quotes_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       revenue_ledger: {
@@ -3891,6 +3926,13 @@ export type Database = {
             columns: ["reviewee_talent_id"]
             isOneToOne: false
             referencedRelation: "profiles_talent"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "Reviews_reviewee_talent_id_fkey"
+            columns: ["reviewee_talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -4013,6 +4055,13 @@ export type Database = {
             referencedRelation: "profiles_talent"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "talent_contact_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: true
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       talent_favourites: {
@@ -4049,6 +4098,13 @@ export type Database = {
             columns: ["talent_id"]
             isOneToOne: false
             referencedRelation: "profiles_talent"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "Reviews_Heart_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -4120,6 +4176,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "talent_identity_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: true
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "talent_identity_verified_by_fkey"
             columns: ["verified_by"]
             isOneToOne: false
@@ -4182,6 +4245,13 @@ export type Database = {
             referencedRelation: "profiles_talent"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "Talent_Media_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       talent_payout_accounts: {
@@ -4236,6 +4306,13 @@ export type Database = {
             columns: ["talent_id"]
             isOneToOne: false
             referencedRelation: "profiles_talent"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "Talent_Payout_Accounts_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -4312,6 +4389,13 @@ export type Database = {
             referencedRelation: "profiles_talent"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "Talent_Payout_Transactions_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       talent_profile_sync_logs: {
@@ -4375,6 +4459,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "TalentProfileView_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "TalentProfileView_viewer_user_id_fkey"
             columns: ["viewer_user_id"]
             isOneToOne: false
@@ -4416,6 +4507,13 @@ export type Database = {
             referencedRelation: "profiles_talent"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "talent_rates_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       talent_stats: {
@@ -4451,6 +4549,13 @@ export type Database = {
             referencedRelation: "profiles_talent"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "talent_stats_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: true
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       talent_unavailability: {
@@ -4484,6 +4589,13 @@ export type Database = {
             columns: ["talent_id"]
             isOneToOne: false
             referencedRelation: "profiles_talent"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "talent_unavailability_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -4651,6 +4763,57 @@ export type Database = {
             columns: ["talent_id"]
             isOneToOne: false
             referencedRelation: "profiles_talent"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "talent_rates_talent_id_fkey"
+            columns: ["talent_id"]
+            isOneToOne: false
+            referencedRelation: "talent_public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      talent_public_profiles: {
+        Row: {
+          bio: string | null
+          feature_sort_order: number | null
+          id: string | null
+          is_featured: boolean | null
+          is_public: boolean | null
+          is_verified: boolean | null
+          primary_genre_id: string | null
+          primary_location: string | null
+          profile_photo_url: string | null
+          profile_status: Database["public"]["Enums"]["talent_status"] | null
+          secondary_genre_id: string | null
+          short_bio: string | null
+          stage_name: string | null
+          tertiary_genre_id: string | null
+          type_of_performer: Database["public"]["Enums"]["talent_type"] | null
+          url_live_performance_video: string | null
+          url_trailer_video: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_talent_primary_genre_id_fkey"
+            columns: ["primary_genre_id"]
+            isOneToOne: false
+            referencedRelation: "genres"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_talent_secondary_genre_id_fkey"
+            columns: ["secondary_genre_id"]
+            isOneToOne: false
+            referencedRelation: "genres"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_talent_tertiary_genre_id_fkey"
+            columns: ["tertiary_genre_id"]
+            isOneToOne: false
+            referencedRelation: "genres"
             referencedColumns: ["id"]
           },
         ]

@@ -151,12 +151,13 @@ export const RequestQuote: React.FC = () => {
       setTalentLoading(true);
 
       const [{ data: talent, error }, { data: offered }] = await Promise.all([
-        supabase.from('profiles_talent').select('id, stage_name').eq('is_public', true).order('stage_name'),
+        supabase.from('talent_public_profiles').select('id, stage_name').eq('is_public', true).order('stage_name'),
         supabase.from('talent_offered_event_types').select('talent_id, event_type'),
       ]);
 
       if (!error && talent) {
-        setTalentOptions(talent);
+        // View columns are typed as nullable; id never is.
+        setTalentOptions(talent.flatMap(t => (t.id ? [{ id: t.id, stage_name: t.stage_name }] : [])));
         // No auto-selection. Picking someone on the client's behalf is a choice
         // they did not make, and with filtering it would silently land on
         // whoever sorts first among those offering the category.

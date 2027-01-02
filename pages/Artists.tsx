@@ -32,7 +32,7 @@ export const Artists: React.FC = () => {
     setLoadError(false);
     try {
       const { data, error } = await supabase
-        .from('profiles_talent')
+        .from('talent_public_profiles')
         .select(`
           id,
           stage_name,
@@ -83,7 +83,7 @@ export const Artists: React.FC = () => {
           const featuredImage: string = 
             media.find(m => m.is_featured && m.resource_type === 'image')
               ?.cloudinary_secure_url 
-              || talent.profile_photo_url   // fallback to direct URL on profiles_talent
+              || talent.profile_photo_url   // fallback to the profile picture
               || '';                        // final fallback empty string
           
           return {
