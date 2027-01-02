@@ -149,7 +149,7 @@ export const ClientDashboard: React.FC = () => {
           id,
           starts_at,
           booking_status,
-          profiles_talent (stage_name, profile_photo_url),
+          profiles_talent:talent_public_profiles(stage_name, profile_photo_url),
           profiles_venues (name_of_venue, name_of_location),
           quotes ( quote_requests ( location, event_address ) )
         `)
@@ -168,7 +168,7 @@ export const ClientDashboard: React.FC = () => {
           status,
           decline_reason,
           decline_note,
-          profiles_talent (stage_name, profile_photo_url),
+          profiles_talent:talent_public_profiles(stage_name, profile_photo_url),
           quotes (
             id,
             quoted_amount,
@@ -196,7 +196,7 @@ export const ClientDashboard: React.FC = () => {
         .from('talent_favourites')
         .select(`
           id,
-          profiles_talent (id, stage_name, profile_photo_url, talent_stats(rating_average, rating_count))
+          profiles_talent:talent_public_profiles(id, stage_name, profile_photo_url, talent_stats(rating_average, rating_count))
           `)
           .eq('user_id', userId);
       

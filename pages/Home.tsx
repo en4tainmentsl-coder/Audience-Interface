@@ -21,7 +21,7 @@ export const Home: React.FC = () => {
     setLoadError(false);
     try {
       const { data, error } = await supabase
-        .from('profiles_talent')
+        .from('talent_public_profiles')
         .select(`
           id,
           stage_name,

@@ -65,9 +65,9 @@ export const ArtistDetail: React.FC = () => {
     setLoading(true);
     setLoadError(false);
     try {
-      // Fetch from profiles_talent
+      // talent_public_profiles holds the public fields only. profiles_talent is private.
       const { data: talentData, error: talentError } = await supabase
-        .from('profiles_talent')
+        .from('talent_public_profiles')
         .select(`
           id,
           stage_name,
@@ -126,7 +126,7 @@ export const ArtistDetail: React.FC = () => {
           || '';
         
         setArtist({
-          id: talentData.id,
+          id,
           name: talentData.stage_name || 'Unnamed artist',
           imageUrl: featuredImage,
           description: talentData.short_bio || '',

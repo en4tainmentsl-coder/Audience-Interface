@@ -271,20 +271,20 @@ if (data) venueProfile = data as unknown as VenueProfile;
       ] = await Promise.all([
         // 2. Quote Requests
         supabase.from('quote_requests')
-          .select('*, quotes(id, talent_id, quoted_amount, travel_fee, total_client_price, quote_status, expires_at, notes_to_client, profiles_talent(stage_name, profile_photo_url, talent_stats(rating_average, rating_count), type_of_performer))')
+          .select('*, quotes(id, talent_id, quoted_amount, travel_fee, total_client_price, quote_status, expires_at, notes_to_client, profiles_talent:talent_public_profiles(stage_name, profile_photo_url, talent_stats(rating_average, rating_count), type_of_performer))')
           .eq('venue_id', venueProfile.id)
           .order('created_at', { ascending: false }),
 
         // 3. Upcoming Bookings
         supabase.from('bookings')
-          .select('*, profiles_talent(stage_name, profile_photo_url, talent_stats(rating_average, rating_count), type_of_performer, is_verified, talent_contact(email, mobile)), contracts(id, status, signed_by_talent_at, signed_by_venue_at), payments(id, payment_type, payment_status, gross_amount, paid_at, currency)')
+          .select('*, profiles_talent:talent_public_profiles(stage_name, profile_photo_url, talent_stats(rating_average, rating_count), type_of_performer, is_verified, talent_contact(email, mobile)), contracts(id, status, signed_by_talent_at, signed_by_venue_at), payments(id, payment_type, payment_status, gross_amount, paid_at, currency)')
           .eq('venue_id', venueProfile.id)
           .in('booking_status', ['confirmed', 'pending'])
           .order('starts_at', { ascending: true }),
 
         // 4. Past Bookings
         supabase.from('bookings')
-          .select('*, profiles_talent(stage_name, profile_photo_url, talent_stats(rating_average, rating_count))')
+          .select('*, profiles_talent:talent_public_profiles(stage_name, profile_photo_url, talent_stats(rating_average, rating_count))')
           .eq('venue_id', venueProfile.id)
           .eq('booking_status', 'completed')
           .order('starts_at', { ascending: false })
